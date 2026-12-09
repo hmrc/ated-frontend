@@ -224,7 +224,7 @@ class PropertyDetailsSummaryControllerSpec extends PlaySpec with GuiceOneServerP
       }
 
       "calculate and display the draft liability amount when viewing the summary" in new Setup {
-        val propertyDetails: PropertyDetails = PropertyDetailsBuilder.getFullPropertyDetails(id = "1", postCode = "NE280NG", liabilityAmount = Some(BigDecimal("1000")))
+        val propertyDetails: PropertyDetails = PropertyDetailsBuilder.getFullPropertyDetails(id = "1", postCode = Some("NE280NG"), liabilityAmount = Some(BigDecimal("1000")))
         getWithAuthorisedUser(propertyDetails) { result => status(result) must be(OK)
           verify(mockPropertyDetailsService).calculateDraftPropertyDetails(ArgumentMatchers.eq("1"))(using ArgumentMatchers.any(), ArgumentMatchers.any())
           val document = Jsoup.parse(contentAsString(result))
@@ -236,7 +236,7 @@ class PropertyDetailsSummaryControllerSpec extends PlaySpec with GuiceOneServerP
     "viewWithoutCalculation" must {
       "display the cached property details without calculating the draft property details" in new Setup {
         val oldFormBundleNo = "12345678901"
-        val propertyDetails = PropertyDetailsBuilder.getFullPropertyDetails(id = oldFormBundleNo, postCode = "NE280NG", liabilityAmount = Some(BigDecimal("1000")))
+        val propertyDetails = PropertyDetailsBuilder.getFullPropertyDetails(id = oldFormBundleNo, postCode = Some("NE280NG"), liabilityAmount = Some(BigDecimal("1000")))
 
         getWithoutCalculationWithAuthorisedUser(oldFormBundleNo, propertyDetails) { result => status(result) mustBe OK
           val document = Jsoup.parse(contentAsString(result))
