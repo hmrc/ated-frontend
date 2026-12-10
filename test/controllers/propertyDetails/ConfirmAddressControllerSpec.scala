@@ -232,7 +232,7 @@ class ConfirmAddressControllerSpec extends PlaySpec with GuiceOneServerPerSuite 
               assert(document.getElementById("service-info-list").text() === "Home Manage account Messages Help and contact")
               document.getElementById("editAddress").text() must be("Edit address")
               document.getElementsByClass("govuk-button").text() must be("Confirm and continue")
-              document.getElementById("address").text() must be("addr1 addr2 addr3 addr4")
+              document.getElementById("address").text() must be("addr1 addr2 addr3 addr4 NE1 1AA")
               document.getElementsByClass("govuk-back-link").text must be("Back")
               document.getElementsByClass("govuk-back-link").attr("href") must include("/ated/liability/create/address/view/1/false/2015")
           }
@@ -245,7 +245,7 @@ class ConfirmAddressControllerSpec extends PlaySpec with GuiceOneServerPerSuite 
                 document.title() must be(TitleBuilder.buildTitle("Confirm address"))
                 document.getElementById("editAddress").text() must be("Edit address")
                 document.getElementsByClass("govuk-button").text() must be("Confirm and continue")
-                document.getElementById("address").text() must be("addr1 addr2 addr3 addr4")
+                document.getElementById("address").text() must be("addr1 addr2 addr3 addr4 NE1 1AA")
                 document.getElementsByClass("govuk-back-link").text must be("Back")
                 document.getElementsByClass("govuk-back-link").attr("href") must include("/ated/liability/create/address/view/1/false/2015?mode=editSubmitted")
             }
@@ -258,7 +258,7 @@ class ConfirmAddressControllerSpec extends PlaySpec with GuiceOneServerPerSuite 
                   document.title() must be(TitleBuilder.buildTitle("Confirm address"))
                   document.getElementById("editAddress").text() must be("Edit address")
                   document.getElementsByClass("govuk-button").text() must be("Confirm and continue")
-                  document.getElementById("address").text() must be("addr1 addr2 addr3 addr4")
+                  document.getElementById("address").text() must be("addr1 addr2 addr3 addr4 NE1 1AA")
                   document.getElementsByClass("govuk-back-link").text must be("Back")
                   document.getElementsByClass("govuk-back-link").text must be("Back")
                   document.getElementsByClass("govuk-back-link").attr("href") must include("/ated/existing-return/select/2015/charge")

@@ -183,6 +183,10 @@ object AtedForms {
     }
   }
 
+  def validatePostCodePresence(optionValue: Option[String]): Boolean = {
+    optionValue.isDefined
+  }
+
   def validateAddressLine(optionValue: Option[String]): Boolean = {
     optionValue match {
       case Some(value) =>

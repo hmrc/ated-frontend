@@ -90,6 +90,24 @@ class PropertyDetailsFormsSpec extends PlaySpec with GuiceOneServerPerSuite {
         }
       )
     }
+      "throw error on entering blank postcode" in {
+        val propertyDetailsAddressFormDataBlankPostcode: Map[String, String] = Map(
+          "line_1"   -> "addressId",
+          "line_2"   -> "institute",
+          "postcode" -> ""
+        )
+        PropertyDetailsForms.propertyDetailsAddressForm
+          .bind(propertyDetailsAddressFormDataBlankPostcode)
+          .fold(
+            formWithErrors => {
+              formWithErrors.errors.head.message must be("ated.error.address.postalcode.format")
+              formWithErrors.errors.length must be(1)
+            },
+            _ => {
+              fail("Form should give an error")
+            }
+          )
+    }
 
   }
 

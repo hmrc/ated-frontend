@@ -33,6 +33,22 @@ class AtedFormsSpec extends PlaySpec with GuiceOneServerPerSuite {
     "return false for an invalid postcode with ," in {
       AtedForms.validatePostCodeFormat(Some("ZZ, 1AA")) must be(false)
     }
+
+      "return false for a blank postcode" in {
+      AtedForms.validatePostCodeFormat(Some("")) must be(false)
+    }
+  }
+
+  "validateMandatoryPostCodePresence" must {
+
+    "return true for a valid postcode" in {
+      AtedForms.validatePostCodePresence(Some("ZZ1 1ZZ")) must be(true)
+    }
+
+    "return false for an invalid postcode" in {
+      AtedForms.validatePostCodePresence(None) must be(false)
+    }
+
   }
 
   "validateAddressLine" must {

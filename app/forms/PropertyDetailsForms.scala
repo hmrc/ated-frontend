@@ -16,7 +16,7 @@
 
 package forms
 
-import forms.AtedForms.validatePostCodeFormat
+import forms.AtedForms.{validatePostCodeFormat, validatePostCodePresence}
 import forms.mappings.DateTupleCustomError
 import models.*
 import play.api.data.Forms.*
@@ -67,6 +67,7 @@ object PropertyDetailsForms {
         .verifying("ated.error.address.line-4", x => AtedForms.checkFieldLengthIfPopulated(x, addressLineLength))
         .verifying("ated.error.address.line-4.format", x => AtedForms.validateAddressLine(x)),
       "postcode" -> optional(text)
+        .verifying("ated.error.address.postalcode.format", x => validatePostCodePresence(x))
         .verifying("ated.error.address.postalcode.format", x => validatePostCodeFormat(AtedUtils.formatPostCode(x)))
     )(PropertyDetailsAddress.apply)(x => Some(Tuple.fromProductTyped(x)))
   )
