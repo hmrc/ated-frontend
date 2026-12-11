@@ -45,6 +45,8 @@
     }
 }
 
+@returnType = "charge"
+
 @newMain(title = titleBuilder(messages("ated.confirm-address.title")), serviceInfoContent = serviceInfoContent, back = Some(backLinkHtml)) {
 
     <header>
@@ -84,7 +86,7 @@
 
     @if(!mode.contains(EDIT_FROM_SUMMARY) && !mode.contains(EDIT_SUBMITTED)){
         <p id="selectADifferentProperty" class="govuk-body">
-            <a class="govuk-link" href="@controllers.routes.ExistingReturnQuestionController.view(periodKey, "charge")">
+            <a class="govuk-link" href="@controllers.routes.ExistingReturnQuestionController.view(periodKey, returnType, Some(id))">
               @messages("ated.confirm-address.selectDifferentProperty")
             </a>
         </p>

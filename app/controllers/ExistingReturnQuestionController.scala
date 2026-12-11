@@ -18,7 +18,8 @@ package controllers
 
 import config.ApplicationConfig
 import controllers.auth.{AuthAction, ClientHelper}
-import forms.AtedForms.YesNoQuestionExistingReturnsForm
+import forms.AtedForms.{YesNoQuestionExistingReturnsForm, returnTypeForm}
+
 import javax.inject.Inject
 import models.SelectPeriod
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -26,6 +27,7 @@ import services.{DataCacheService, ServiceInfoService}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import utils.AtedConstants.RetrieveSelectPeriodFormId
 import utils.ReferrerUtils
+
 import scala.concurrent.{ExecutionContext, Future}
 
 class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponents,
@@ -39,15 +41,16 @@ class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponen
 
   given ec: ExecutionContext = mcc.executionContext
 
-  def view(periodKey: Int, returnType: String): Action[AnyContent] = Action.async { implicit request =>
+  def view(periodKey: Int, returnType: String, id: Option[String] = None): Action[AnyContent] = Action.async { implicit request =>
     authAction.authorisedAction { implicit authContext =>
       ensureClientContext {
         serviceInfoService.getPartial.flatMap { serviceInfoContent =>
 
           val backLink = if (request.headers.get("referer").getOrElse("").endsWith("editSubmitted")) {
+            println(s"\n\nrequest.headers 1: \n\n${request.headers.toSimpleMap}\n\n")
             ReferrerUtils.asRelativeUrl(request.headers.get("referer").get)
           } else {
-            getBackLink(periodKey, returnType)
+            getBackLink(periodKey, returnType, id)
           }
 
           Future.successful(Ok(template(new YesNoQuestionExistingReturnsForm().yesNoQuestionForm, periodKey,
@@ -57,7 +60,7 @@ class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponen
     }
   }
 
-  def submit(periodKey: Int, returnType: String): Action[AnyContent] = Action.async { implicit request =>
+  def submit(periodKey: Int, returnType: String, id: Option[String] = None): Action[AnyContent] = Action.async { implicit request =>
     authAction.authorisedAction { implicit authContext =>
       ensureClientContext {
         serviceInfoService.getPartial.flatMap { serviceInfoContent =>
@@ -65,7 +68,7 @@ class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponen
           val form = new YesNoQuestionExistingReturnsForm
           form.yesNoQuestionForm.bindFromRequest().fold(
             formWithError =>
-              Future.successful(BadRequest(template(formWithError, periodKey, returnType, serviceInfoContent, getBackLink(periodKey, returnType)))
+              Future.successful(BadRequest(template(formWithError, periodKey, returnType, serviceInfoContent, getBackLink(periodKey, returnType, id)))
               ),
             data => {
               val existingPastReturn = data.yesNo.getOrElse(false)
@@ -80,7 +83,11 @@ class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponen
       }
     }
   }
-
-  private def getBackLink(periodKey: Int, returnType: String) = Some(controllers.routes.ReturnTypeController.view(periodKey).url)
+  private def getBackLink(periodKey: Int, returnType: String, id: Option[String]) = {
+    id match {
+      case Some(id) => Some(controllers.propertyDetails.routes.ConfirmAddressController.view(id, periodKey).url)
+      case None => Some(controllers.routes.ReturnTypeController.view(periodKey).url)
+    }
+  }
 }
 

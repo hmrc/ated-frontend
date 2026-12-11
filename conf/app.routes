@@ -278,8 +278,8 @@ POST    /draft/delete/confirmation/submit/:periodKey/:returnType        controll
 
 #select existing return
 
-GET     /existing-return/confirmation/:periodKey/:returnType            controllers.ExistingReturnQuestionController.view(periodKey: Int, returnType: String)
-POST    /existing-return/confirmation/:periodKey/:returnType            controllers.ExistingReturnQuestionController.submit(periodKey: Int, returnType: String)
+GET     /existing-return/confirmation/:periodKey/:returnType            controllers.ExistingReturnQuestionController.view(periodKey: Int, returnType: String, id: Option[String] = None)
+POST    /existing-return/confirmation/:periodKey/:returnType            controllers.ExistingReturnQuestionController.submit(periodKey: Int, returnType: String, id: Option[String] = None)
 
 GET     /existing-return/select/:periodKey/:returnType                  controllers.propertyDetails.SelectExistingReturnAddressController.view(periodKey: Int, returnType: String)
 POST    /existing-return/select/:periodKey/:returnType                  controllers.propertyDetails.SelectExistingReturnAddressController.continue(periodKey: Int, returnType: String)
