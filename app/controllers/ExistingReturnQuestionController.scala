@@ -18,14 +18,16 @@ package controllers
 
 import config.ApplicationConfig
 import controllers.auth.{AuthAction, ClientHelper}
-import forms.AtedForms.YesNoQuestionExistingReturnsForm
+import forms.AtedForms.{YesNoQuestion, YesNoQuestionExistingReturnsForm}
+
 import javax.inject.Inject
 import models.SelectPeriod
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import services.{DataCacheService, ServiceInfoService}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
-import utils.AtedConstants.RetrieveSelectPeriodFormId
+import utils.AtedConstants.{ExistingReturnQuestionFormId, RetrieveSelectPeriodFormId}
 import utils.ReferrerUtils
+
 import scala.concurrent.{ExecutionContext, Future}
 
 class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponents,
@@ -50,8 +52,31 @@ class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponen
             getBackLink(periodKey, returnType)
           }
 
-          Future.successful(Ok(template(new YesNoQuestionExistingReturnsForm().yesNoQuestionForm, periodKey,
-            returnType, serviceInfoContent, backLink)))
+          dataCacheService
+            .fetchAndGetData[YesNoQuestion](ExistingReturnQuestionFormId)
+            .map { cachedAnswer =>
+
+              val form = cachedAnswer match {
+                case Some(answer) =>
+                  new YesNoQuestionExistingReturnsForm()
+                    .yesNoQuestionForm
+                    .fill(answer)
+
+                case None =>
+                  new YesNoQuestionExistingReturnsForm()
+                    .yesNoQuestionForm
+              }
+
+              Ok(
+                template(
+                  form,
+                  periodKey,
+                  returnType,
+                  serviceInfoContent,
+                  backLink
+                )
+              )
+            }
         }
       }
     }
@@ -68,12 +93,34 @@ class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponen
               Future.successful(BadRequest(template(formWithError, periodKey, returnType, serviceInfoContent, getBackLink(periodKey, returnType)))
               ),
             data => {
-              val existingPastReturn = data.yesNo.getOrElse(false)
-              if (existingPastReturn) {
-                Future.successful(Redirect(controllers.propertyDetails.routes.SelectExistingReturnAddressController.view(periodKey, returnType)))
-              } else {
-                Future.successful(Redirect(controllers.propertyDetails.routes.AddressLookupController.view(None, periodKey)))
-              }
+
+              dataCacheService
+                .saveFormData[YesNoQuestion](
+                  ExistingReturnQuestionFormId,
+                  data
+                )
+                .flatMap { _ =>
+
+                  val existingPastReturn = data.yesNo.getOrElse(false)
+
+                  if (existingPastReturn) {
+                    Future.successful(
+                      Redirect(
+                        controllers.propertyDetails.routes
+                          .SelectExistingReturnAddressController
+                          .view(periodKey, returnType)
+                      )
+                    )
+                  } else {
+                    Future.successful(
+                      Redirect(
+                        controllers.propertyDetails.routes
+                          .AddressLookupController
+                          .view(None, periodKey)
+                      )
+                    )
+                  }
+                }
             }
           )
         }

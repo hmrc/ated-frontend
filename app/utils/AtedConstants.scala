@@ -28,6 +28,7 @@ object AtedConstants {
   val RetrieveSubscriptionDataId: String = "get-subscription-data-response-Id"
   val RetrieveSelectPeriodFormId: String = "get-selected-period-Id"
   val RetrieveReturnTypeFormId: String = "get-selected-return-type-Id"
+  val ExistingReturnQuestionFormId: String = "existing-return-question"
   val DelegatedClientAtedRefNumber: String = "delegatedClientAtedRefNumber"
   val HasPropertyBeenRevalued: String = "hasPropertyBeenRevalued"
   val FortyThousandValueDateOfChange: String = "dateOfChange"

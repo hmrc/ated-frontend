@@ -20,6 +20,7 @@ import builders.{SessionBuilder, TitleBuilder}
 import config.ApplicationConfig
 import connectors.AgentClientMandateFrontendConnector
 import controllers.auth.AuthAction
+import forms.AtedForms.YesNoQuestion
 import org.jsoup.Jsoup
 import org.mockito.ArgumentMatchers
 import org.mockito.Mockito.*
@@ -90,6 +91,14 @@ class ExistingReturnQuestionControllerSpec extends PlaySpec with GuiceOneServerP
       when(mockDataCacheService.fetchAndGetData[String](ArgumentMatchers.any())(using ArgumentMatchers.any(), ArgumentMatchers.any()))
         .thenReturn(Future.successful(Some("XN1200000100001")))
 
+      when(
+        mockDataCacheService.fetchAndGetData[YesNoQuestion](
+          ArgumentMatchers.eq(AtedConstants.ExistingReturnQuestionFormId)
+        )(using ArgumentMatchers.any(), ArgumentMatchers.any())
+      ).thenReturn(
+        Future.successful(None)
+      )
+
       when(mockBackLinkCacheService.fetchAndGetBackLink(ArgumentMatchers.any())(using ArgumentMatchers.any())).thenReturn(Future.successful(None))
       val result = testExistingReturnQuestionController.view(periodKey, returnTypeCharge).apply(SessionBuilder.buildRequestWithSession(userId))
       test(result)
@@ -106,6 +115,14 @@ class ExistingReturnQuestionControllerSpec extends PlaySpec with GuiceOneServerP
         mockDataCacheService
           .fetchAndGetData[String](ArgumentMatchers.eq(AtedConstants.DelegatedClientAtedRefNumber))(using ArgumentMatchers.any(), ArgumentMatchers.any()))
         .thenReturn(Future.successful(Some("XN1200000100001")))
+
+      when(
+        mockDataCacheService.fetchAndGetData[YesNoQuestion](
+          ArgumentMatchers.eq(AtedConstants.ExistingReturnQuestionFormId)
+        )(using ArgumentMatchers.any(), ArgumentMatchers.any())
+      ).thenReturn(
+        Future.successful(None)
+      )
 
       val fakeRequest = if (fromConfirmAddress) {
         SessionBuilder.buildRequestWithSession(userId).withHeaders("referer" -> confirmAddressUrl)
@@ -136,6 +153,15 @@ class ExistingReturnQuestionControllerSpec extends PlaySpec with GuiceOneServerP
       when(mockBackLinkCacheService.clearBackLinks(ArgumentMatchers.any())(using ArgumentMatchers.any())).thenReturn(Future.successful(Nil))
       when(mockBackLinkCacheService.saveBackLink(ArgumentMatchers.any(), ArgumentMatchers.any())(using ArgumentMatchers.any()))
         .thenReturn(Future.successful(None))
+
+      when(
+        mockDataCacheService.saveFormData[YesNoQuestion](
+          ArgumentMatchers.eq(AtedConstants.ExistingReturnQuestionFormId),
+          ArgumentMatchers.any[YesNoQuestion]()
+        )(using ArgumentMatchers.any(), ArgumentMatchers.any())
+      ).thenReturn(
+        Future.successful(YesNoQuestion(Some(true)))
+      )
       val result = testExistingReturnQuestionController
         .submit(periodKey, returnTypeCharge)
         .apply(SessionBuilder.updateRequestFormWithSession(fakeRequest, userId))
