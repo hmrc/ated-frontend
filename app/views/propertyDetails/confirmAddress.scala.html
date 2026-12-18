@@ -69,7 +69,10 @@
                 <br>
                 @propertyDetails.line_4.getOrElse("")
             }
-            <br>@propertyDetails.postcode
+            @if(propertyDetails.postcode) {
+                <br>
+                @propertyDetails.postcode.getOrElse("")
+            }
         </address>
     </div>
 

@@ -92,7 +92,7 @@ class PropertyDetailsAddressSpec extends AnyFeatureSpecLike with GuiceOneServerP
 
       given request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
 
-      val propertyDetails = PropertyDetailsBuilder.getPropertyDetailsAddress("LS1 1AA")
+      val propertyDetails = PropertyDetailsBuilder.getPropertyDetailsAddress(Some("postCode"))
       val html = injectedViewInstance(
         Some("1"), 2015, propertyDetailsAddressForm.fill(propertyDetails), Some(AtedUtils.EDIT_SUBMITTED), Html(""), Some("http://backLink"), fromConfirmAddressPage = false)
 
@@ -135,7 +135,7 @@ class PropertyDetailsAddressSpec extends AnyFeatureSpecLike with GuiceOneServerP
 
       given request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
 
-      val propertyDetails = PropertyDetailsBuilder.getPropertyDetailsAddress("LS1 1AA")
+      val propertyDetails = PropertyDetailsBuilder.getPropertyDetailsAddress(Some("postCode"))
       val html = injectedViewInstance(
         Some("1"), 2015, propertyDetailsAddressForm.fill(propertyDetails), None, Html(""), Some("http://backLink"), fromConfirmAddressPage = true)
 
