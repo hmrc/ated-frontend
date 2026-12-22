@@ -47,14 +47,14 @@ class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponen
         serviceInfoService.getPartial.flatMap { serviceInfoContent =>
 
           val backLink = if (request.headers.get("referer").getOrElse("").endsWith("editSubmitted")) {
-            println(s"\n\nrequest.headers 1: \n\n${request.headers.toSimpleMap}\n\n")
+//            println(s"\n\nrequest.headers 1: \n\n${request.headers.toSimpleMap}\n\n")
             ReferrerUtils.asRelativeUrl(request.headers.get("referer").get)
           } else {
             getBackLink(periodKey, returnType, id)
           }
 
           Future.successful(Ok(template(new YesNoQuestionExistingReturnsForm().yesNoQuestionForm, periodKey,
-            returnType, serviceInfoContent, backLink)))
+            returnType, serviceInfoContent, backLink, id)))
         }
       }
     }
@@ -73,7 +73,7 @@ class ExistingReturnQuestionController @Inject()(mcc: MessagesControllerComponen
             data => {
               val existingPastReturn = data.yesNo.getOrElse(false)
               if (existingPastReturn) {
-                Future.successful(Redirect(controllers.propertyDetails.routes.SelectExistingReturnAddressController.view(periodKey, returnType)))
+                Future.successful(Redirect(controllers.propertyDetails.routes.SelectExistingReturnAddressController.view(periodKey, returnType, id)))
               } else {
                 Future.successful(Redirect(controllers.propertyDetails.routes.AddressLookupController.view(None, periodKey)))
               }

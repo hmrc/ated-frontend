@@ -45,7 +45,7 @@ class SelectExistingReturnAddressController @Inject()(mcc: MessagesControllerCom
   val controllerId = "SelectExistingReturnAddressController"
 
 
-  def view(periodKey: Int, returnType: String): Action[AnyContent] = Action.async { implicit request =>
+  def view(periodKey: Int, returnType: String, id: Option[String] = None): Action[AnyContent] = Action.async { implicit request =>
     authAction.authorisedAction { implicit authContext =>
       ensureClientContext {
         for {
@@ -65,9 +65,9 @@ class SelectExistingReturnAddressController @Inject()(mcc: MessagesControllerCom
               }.toSeq
 
               Ok(template
-            (periodKey, returnType, addressSelectedForm, uniqueAddresses, serviceInfoContent, getBackLink(periodKey, returnType)))
+            (periodKey, returnType, addressSelectedForm, uniqueAddresses, serviceInfoContent, getBackLink(periodKey, returnType, id)))
             case None => Ok(template
-            (periodKey, returnType, addressSelectedForm, Nil, serviceInfoContent, getBackLink(periodKey, returnType)))
+            (periodKey, returnType, addressSelectedForm, Nil, serviceInfoContent, getBackLink(periodKey, returnType, id)))
           }
         }
       }
@@ -121,7 +121,7 @@ class SelectExistingReturnAddressController @Inject()(mcc: MessagesControllerCom
     }
   }
 
-  private def getBackLink(periodKey: Int, returnType: String) = {
-    Some(controllers.routes.ExistingReturnQuestionController.view(periodKey = periodKey, returnType = returnType).url)
+  private def getBackLink(periodKey: Int, returnType: String, id: Option[String] = None) = {
+    Some(controllers.routes.ExistingReturnQuestionController.view(periodKey = periodKey, returnType = returnType, id).url)
   }
 }
