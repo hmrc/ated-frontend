@@ -41,7 +41,7 @@ class ApplicationConfig @Inject()(val conf: ServicesConfig,
   lazy val atedFrontendHost: String = conf.getString("microservice.services.ated-frontend.host")
   lazy val urBannerToggle: Boolean = loadConfig("urBanner.toggle").toBoolean
   lazy val urBannerLink: String = loadConfig("urBanner.link")
-  lazy val serviceSignOut:String = s"""$basGatewayHost/bas-gateway/sign-out-without-state?continue=${loadConfig("service-signout.url")}"""
+  lazy val serviceSignOut:String = s"""$basGatewayHost/bas-gateway/sign-out-without-state?continue=${loadConfig("service-signout.url")}?useServiceNavigation"""
 
   lazy val basGatewayHost: String = s"${conf.getString("microservice.services.auth.bas-gateway-frontend.host")}"
   lazy val loginCallback: String = conf.getString("microservice.services.auth.login-callback.url")
