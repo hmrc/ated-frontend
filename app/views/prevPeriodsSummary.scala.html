@@ -53,10 +53,12 @@
     @if(summaryReturnsWithDrafts.returnsOtherTaxYears.isEmpty) {
 
     <header>
-        <h2 class="govuk-caption-xl hmrc-caption-xl">
-            <span class="govuk-visually-hidden">@messages("ated.screen-reader.section-name")</span>
-            @organisationName.getOrElse("")
-        </h2>
+        @if(organisationName.exists(_.trim.nonEmpty)){
+            <h2 class="govuk-caption-xl hmrc-caption-xl">
+                <span class="govuk-visually-hidden">@messages("ated.screen-reader.section-name")</span>
+                @organisationName.getOrElse("")
+            </h2>
+        }
         <h1 class="govuk-heading-xl">
             @noReturnHeader.toString()
         </h1>
@@ -65,10 +67,12 @@
     } else {
 
     <header>
-        <h2 class="govuk-caption-xl hmrc-caption-xl">
-            <span class="govuk-visually-hidden">@messages("ated.screen-reader.section-name")</span>
-            @organisationName.getOrElse("")
-        </h2>
+        @if(organisationName.exists(_.trim.nonEmpty)){
+            <h2 class="govuk-caption-xl hmrc-caption-xl">
+                <span class="govuk-visually-hidden">@messages("ated.screen-reader.section-name")</span>
+                @organisationName.getOrElse("")
+            </h2>
+        }
         <h1 class="govuk-heading-xl">
             @messages("ated.prev-period-summary.header")
         </h1>

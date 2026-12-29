@@ -126,8 +126,8 @@ class FormBundleReturnSpec extends AnyFeatureSpec with GuiceOneServerPerSuite wi
       Then("The header should match - View return")
       assert(document.getElementsByTag("h1").text contains "View return")
 
-      Then("The subheader should be - ''")
-      assert(document.getElementsByClass("govuk-caption-xl").text() === "You are logged in as:")
+      Then("The subheader should not be displayed when organisation name is none")
+      assert(document.getElementsByClass("govuk-caption-xl").isEmpty)
 
       Then("The text should be - From the ATED chargeable period from 1 April 2015 to 31 March 2016.")
       assert(document.getElementById("form-bundle-text").text() === "From the ATED chargeable period from 1 April 2015 to 31 March 2016.")

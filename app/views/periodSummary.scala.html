@@ -44,10 +44,12 @@
     periodEndDate(periodKey).getYear.toString)), serviceInfoContent = serviceInfoContent, back = Some(backLinkHtml)){
 
 <header>
-    <h2 class="govuk-caption-xl hmrc-caption-xl">
-        <span class="govuk-visually-hidden">@messages("ated.screen-reader.section-name")</span>
-        @organisationName.getOrElse("")
-    </h2>
+    @if(organisationName.exists(_.trim.nonEmpty)){
+        <h2 class="govuk-caption-xl hmrc-caption-xl">
+            <span class="govuk-visually-hidden">@messages("ated.screen-reader.section-name")</span>
+            @organisationName.getOrElse("")
+        </h2>
+    }
     <h1 class="govuk-heading-xl">
         @messages("ated.period-summary.header", periodStartDate(periodKey).toString(messages("ated.date-format.summary")),
             periodEndDate(periodKey).toString(messages("ated.date-format.summary")))

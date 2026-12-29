@@ -27,12 +27,12 @@
         <div>
             <h2 class="balance-display govuk-heading-m" id="sidebar.balance-header">@messages("ated.summary-return.sidebar.balance")</h2>
 
-            <p class="govuk-heading-l" id="sidebar.balance-content">
+            <h3 class="govuk-heading-l" id="sidebar.balance-content">
                 @formattedPounds(balance.getOrElse(BigDecimal(0)).abs) @if(balance.getOrElse(BigDecimal(0)) > 0) {
                 <span class="govuk-!-font-size-24">@messages("ated.debit")</span>
             } @if(balance.getOrElse(BigDecimal(0)) < 0) {
                 <span class="govuk-!-font-size-24">@messages("ated.credit")</span>
-            } </p>
+            } </h3>
 
             <p class="govuk-body" id="sidebar.balance-info">@messages("ated.summary-return.sidebar.balance-info")</p>
 
